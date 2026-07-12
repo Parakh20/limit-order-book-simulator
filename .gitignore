@@ -1,0 +1,21 @@
+# Virtual environment
+.venv/
+
+# Raw / large data
+data/raw/
+
+# Generated plots (keep results JSON)
+results/*.png
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# OS / editor
+.DS_Store
+*.swp
