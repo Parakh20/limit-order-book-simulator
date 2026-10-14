@@ -101,9 +101,9 @@ class BacktestEngine:
             if idx % self.record_every == 0:
                 self._record_equity(ts)
 
-        # Final snapshot
-        if events:
-            self._record_equity(events[-1].timestamp)
+        # Final snapshot (always recorded, so an empty event stream still
+        # yields a one-point equity curve instead of crashing compute_metrics)
+        self._record_equity(events[-1].timestamp if events else 0.0)
 
         metrics = compute_metrics(
             strategy_name=self.strategy.trader_id,
