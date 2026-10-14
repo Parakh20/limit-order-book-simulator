@@ -91,7 +91,7 @@ with st.sidebar:
         gamma = st.slider("Risk Aversion (γ)", 0.01, 1.0, 0.1, 0.01)
         kappa = st.slider("Arrival Intensity (κ)", 0.5, 5.0, 1.5, 0.1)
 
-        run_btn = st.button("🚀 Run Backtest", type="primary", use_container_width=True)
+        run_btn = st.button("🚀 Run Backtest", type="primary", width="stretch")
     else:
         run_btn = False
 
@@ -175,7 +175,7 @@ if mode == "📂 Saved Results":
                 yaxis=dict(gridcolor="#333"),
                 height=400,
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
     # Data table
     st.subheader("Full Metrics Table")
@@ -194,7 +194,7 @@ if mode == "📂 Saved Results":
         "Max Drawdown Pct": "{:.1f}%",
         "Fill Rate Pct": "{:.1f}%",
         "Spread Captured": "${:+,.4f}",
-    }), use_container_width=True)
+    }), width="stretch")
 
     # Plots from disk
     plot_dir = RESULTS_DIR / "plots"
@@ -205,7 +205,7 @@ if mode == "📂 Saved Results":
             plot_tabs = st.tabs([p.stem.replace("_", " ").title() for p in plots])
             for tab, plot_path in zip(plot_tabs, plots):
                 with tab:
-                    st.image(str(plot_path), use_container_width=True)
+                    st.image(str(plot_path), width="stretch")
 
 elif mode == "▶️ Run Simulation" and run_btn:
     with st.spinner("Running backtest simulation..."):
@@ -305,7 +305,7 @@ elif mode == "▶️ Run Simulation" and run_btn:
                 height=500,
                 legend=dict(bgcolor="#1E1E2E"),
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
         except Exception as e:
             st.error(f"Backtest failed: {e}")
