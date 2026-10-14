@@ -19,3 +19,8 @@ coverage.xml
 # OS / editor
 .DS_Store
 *.swp
+.mypy_cache/
+.ruff_cache/
+
+# Streamlit local config / secrets
+.streamlit/secrets.toml
